@@ -1,161 +1,99 @@
-<!--
-  Publishing checklist:
-  1. Replace every YOUR_USERNAME occurrence.
-  2. Replace agent-motion-icons-skill if you choose another repository name.
-  3. Enable GitHub Pages if you want the Live Demo link to work.
-  4. Add a LICENSE file before announcing a license publicly.
--->
+# Agent Motion Icons
+
+[![Version](https://img.shields.io/badge/version-1.0.0-5665F5)](#)
+[![Icons](https://img.shields.io/badge/animated_icons-12-171717)](#available-motion-states)
+[![React](https://img.shields.io/badge/React-%3E%3D18-61DAFB?logo=react&logoColor=white)](#requirements)
+[![Canvas](https://img.shields.io/badge/rendering-Canvas_2D-f59e0b)](#features)
+
+**A resource-backed AI Skill with 12 original Canvas animations for semantic agent status indicators.**
+
+[简体中文](README.zh-CN.md)
+
+## Animated preview
 
 <p align="center">
-  <img src="./assets/cover.svg" alt="Agent Motion Icons — semantic Canvas animations for AI agent interfaces" width="100%" />
-</p>
-
-<h1 align="center">Agent Motion Icons</h1>
-
-<p align="center">
-  A bundled <strong>Skill + resources</strong> package containing 12 original Canvas 2D animations for semantic AI and agent status indicators.
-</p>
-
-<p align="center">
-  <img alt="Icon count" src="https://img.shields.io/badge/animated_icons-12-5665f5" />
-  <img alt="Rendering" src="https://img.shields.io/badge/rendering-Canvas_2D-171717" />
-  <img alt="React" src="https://img.shields.io/badge/React-%3E%3D18-61DAFB?logo=react&logoColor=white" />
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-ready-3178C6?logo=typescript&logoColor=white" />
-  <img alt="Dependencies" src="https://img.shields.io/badge/animation_dependencies-0-2f7a45" />
+  <a href="https://YOUR_USERNAME.github.io/agent-motion-icons-skill/">
+    <img src="assets/preview.gif" alt="Agent Motion Icons animated preview" width="100%" />
+  </a>
 </p>
 
 <p align="center">
-  <a href="https://YOUR_USERNAME.github.io/agent-motion-icons-skill/resources/examples/agent-motion-icons-playground.html"><strong>Live Demo</strong></a>
-  ·
-  <a href="./SKILL.md"><strong>Skill Instructions</strong></a>
-  ·
-  <a href="./resources/docs/RESOURCE_GUIDE.md"><strong>Resource Guide</strong></a>
+  <strong><a href="https://YOUR_USERNAME.github.io/agent-motion-icons-skill/">▶ Open the interactive HTML playground</a></strong>
+  &nbsp;·&nbsp;
+  <a href="resources/examples/agent-motion-icons-playground.html">View standalone HTML</a>
 </p>
 
----
+> GitHub README files do not execute embedded JavaScript or allow an interactive `<iframe>`. The GIF above is the reliable in-README animation preview; click it to open the complete HTML playground after GitHub Pages is enabled.
 
-## Overview
+Agent Motion Icons helps AI interfaces communicate what an agent is actually doing: searching, routing tools, focusing context, synthesizing sources, writing memory, handing work to another agent, planning branches, composing text, shaping artifacts, verifying output, processing signals, or connecting to a service.
 
-`agent-motion-icons` is designed for AI chat, copilot, RAG, tool-calling, workflow, voice, memory, and multi-agent interfaces.
+This repository can be used in two ways:
 
-Instead of displaying the same generic spinner for every operation, each animation represents a concrete runtime activity such as searching, routing, planning, synthesizing, remembering, delegating, composing, or verifying.
+1. **As an AI Skill** — give an agent `SKILL.md` plus the bundled `resources/` so it can select and integrate the correct animation.
+2. **As a component resource** — copy the React component or framework-independent Canvas engine directly into an application.
 
-The repository can be used in two ways:
+## Features
 
-1. **As an Agent Skill** — install the entire directory so an AI coding agent can select and integrate the bundled resources.
-2. **As a UI resource library** — copy the React component and framework-independent Canvas engine into an existing project.
-
-> The animations are status visualizations, not decoration. In a production interface, always map them to the operation the agent is actually performing.
-
-## Highlights
-
-- 12 original animated status icons
-- React 18+ component written in TypeScript
+- 12 original, semantically named motion states
+- React 18+ Canvas component
 - Framework-independent Canvas 2D drawing engine
-- No animation or graphics dependency
-- Automatic light and dark theme palettes
+- No additional animation library
+- Automatic light and dark theme support
+- Custom foreground, muted, and accent colors
 - `prefers-reduced-motion` support
 - Automatic offscreen and hidden-tab pausing
 - Device-pixel-ratio cap for predictable rendering cost
 - Accessible Canvas labels
 - Standalone offline HTML playground
 - Machine-readable icon metadata
-- Skill instructions for AI-assisted integration
 
-## Icon catalog
+## Requirements
 
-| State | Name | Recommended use |
-|---|---|---|
-| `radar-scan` | Radar Scan | Search, retrieval, RAG, repository scanning |
-| `route-flow` | Route Flow | Tool routing, task scheduling, workflow execution |
-| `focus-lock` | Focus Lock | Context focusing, target selection, problem location |
-| `stream-merge` | Stream Merge | Multi-source synthesis, RAG fusion, multi-agent aggregation |
-| `memory-stack` | Memory Stack | Memory reads/writes, index updates, context persistence |
-| `agent-handoff` | Agent Handoff | Sub-agent delegation, ownership transfer, remote execution |
-| `branch-plan` | Branch Plan | Planning, branch evaluation, execution-path selection |
-| `compose-lines` | Compose Lines | Text generation, drafting, summarization, streaming output |
-| `shape-shift` | Shape Shift | Formatting, structural transformation, artifact construction |
-| `verify-shield` | Verify Shield | Validation, review, guardrails, quality checks |
-| `signal-wave` | Signal Wave | Voice input, audio processing, streaming signals |
-| `portal-link` | Portal Link | MCP, API, remote-service, and session connections |
+| Mode | Requirement |
+|---|---|
+| AI Skill | An agent runtime that can discover and read `SKILL.md` resources |
+| React component | React 18+ and a modern browser with Canvas 2D |
+| Canvas engine | A modern browser with Canvas 2D |
+| Playground | Any modern browser; no build step or network connection required |
 
-The canonical catalog is also available as machine-readable metadata at [`resources/metadata/icons.json`](./resources/metadata/icons.json).
+> This repository is currently a **source/resource package**, not an npm package. Copy the bundled files into your project or Skill directory.
 
-## Repository structure
+## Quick start
+
+### 1. Install as an AI Skill
+
+Copy the complete repository directory into the Skills root recognized by your agent:
 
 ```text
-agent-motion-icons/
-├── SKILL.md
-├── README.md
-├── assets/
-│   └── cover.svg
-└── resources/
-    ├── react/
-    │   ├── AgentMotionIcon.tsx
-    │   ├── engine.ts
-    │   └── index.ts
-    ├── examples/
-    │   ├── AgentStatusExample.tsx
-    │   ├── runtime-state-map.ts
-    │   ├── canvas-engine-example.ts
-    │   └── agent-motion-icons-playground.html
-    ├── metadata/
-    │   └── icons.json
-    └── docs/
-        └── RESOURCE_GUIDE.md
-```
-
-## Install as a Skill
-
-Clone the repository into your agent system's Skills directory:
-
-```bash
-git clone https://github.com/YOUR_USERNAME/agent-motion-icons-skill.git
-
-cp -R agent-motion-icons-skill \
-  <YOUR_SKILLS_DIRECTORY>/agent-motion-icons
-```
-
-Keep the complete directory structure:
-
-```text
-<YOUR_SKILLS_DIRECTORY>/
+<skills-root>/
 └── agent-motion-icons/
     ├── SKILL.md
     └── resources/
 ```
 
-Do not copy only `SKILL.md`. The Skill intentionally references the source files under `resources/`.
+Keep `SKILL.md` and `resources/` together. The Skill uses the bundled source files as its implementation source of truth.
 
-### Example requests that should activate the Skill
-
-```text
-Add a semantic animation to the agent status row using the bundled Agent Motion Icons resources.
-```
+Example request to an agent:
 
 ```text
-Map my runtime phases—searching, planning, tool routing, generation, and verification—to animated status icons.
+Use the agent-motion-icons Skill to add semantic animated status indicators
+to this React agent UI. Map the existing runtime phases instead of inventing
+new backend events, and remove the active indicator when the task completes.
 ```
 
-```text
-Use the agent-motion-icons Skill to add a compact RAG retrieval indicator to this React interface.
+### 2. Use the React component directly
+
+Copy the React resources:
+
+```bash
+mkdir -p src/components/agent-motion-icons
+cp resources/react/* src/components/agent-motion-icons/
 ```
 
-## React integration
-
-Copy all three files from `resources/react/` into one directory in your application:
-
-```text
-src/components/agent-motion-icons/
-├── AgentMotionIcon.tsx
-├── engine.ts
-└── index.ts
-```
-
-Then render the component:
+Then render an icon:
 
 ```tsx
-import { AgentMotionIcon } from "@/components/agent-motion-icons";
+import { AgentMotionIcon } from "./components/agent-motion-icons";
 
 export function SearchStatus() {
   return (
@@ -167,7 +105,6 @@ export function SearchStatus() {
         speed={1}
         ariaLabel="Searching project files"
       />
-
       <span>Searching project files</span>
     </div>
   );
@@ -184,27 +121,60 @@ For a prominent status surface:
 />
 ```
 
-### Props
+### 3. Use the Canvas engine without React
 
-| Prop | Type | Default | Description |
-|---|---|---:|---|
-| `state` | `AgentMotionState` | required | Selects one of the 12 semantic animations |
-| `size` | `number` | `64` | Logical Canvas size in CSS pixels |
-| `speed` | `number` | `1` | Animation-speed multiplier |
-| `paused` | `boolean` | `false` | Freezes elapsed animation time |
-| `theme` | `"auto" \| "light" \| "dark"` | `"auto"` | Selects the built-in palette |
-| `colors` | `Partial<MotionPalette>` | — | Overrides foreground, muted, or accent colors |
-| `respectReducedMotion` | `boolean` | `true` | Uses a static representative frame when reduced motion is requested |
-| `ariaLabel` | `string` | generated | Describes the current operation for assistive technology |
-
-Standard Canvas attributes such as `className`, `data-*`, and event handlers are also accepted.
-
-## Runtime-state mapping
-
-Do not pass arbitrary backend status strings directly into the visual component. Keep an explicit mapping close to the UI boundary:
+The engine exposes the drawing function and icon metadata independently of React:
 
 ```ts
-import type { AgentMotionState } from "@/components/agent-motion-icons";
+import {
+  drawAgentMotionIcon,
+  type MotionPalette,
+} from "./resources/react/engine";
+
+const palette: MotionPalette = {
+  foreground: "#171717",
+  muted: "#7e7a74",
+  accent: "#5665f5",
+};
+
+drawAgentMotionIcon(
+  context,
+  "stream-merge",
+  64,
+  performance.now() / 1000,
+  palette,
+);
+```
+
+When using the engine directly, the caller owns Canvas sizing, device-pixel-ratio handling, the animation loop, visibility pausing, accessibility, and reduced-motion behavior. See [`resources/examples/canvas-engine-example.ts`](resources/examples/canvas-engine-example.ts).
+
+## Available motion states
+
+Use the most specific state that describes the current operation.
+
+| State | Meaning | Typical use |
+|---|---|---|
+| `radar-scan` | Search and retrieval | Web search, RAG retrieval, file or code scanning |
+| `route-flow` | Routing and scheduling | Tool routing, workflow transitions, task scheduling |
+| `focus-lock` | Focus and targeting | Narrowing context, locating a bug, selecting a target |
+| `stream-merge` | Synthesis and aggregation | Combining sources, RAG fusion, multi-agent summaries |
+| `memory-stack` | Memory and indexing | Reading or writing memory, index updates, persistence |
+| `agent-handoff` | Delegation and transfer | Sub-agent delegation, ownership transfer, remote work |
+| `branch-plan` | Planning and branching | Execution planning, decision trees, parallel branches |
+| `compose-lines` | Composition and generation | Drafting, summarization, streamed text generation |
+| `shape-shift` | Transformation and formatting | Artifact construction, restructuring, format conversion |
+| `verify-shield` | Verification and review | Validation, guardrails, quality checks, output review |
+| `signal-wave` | Voice and signals | Listening, audio processing, signal or stream reception |
+| `portal-link` | Connection and handshake | MCP, APIs, remote services, session establishment |
+
+The canonical machine-readable catalog is [`resources/metadata/icons.json`](resources/metadata/icons.json).
+
+## Runtime mapping
+
+Do not pass arbitrary backend strings directly into the visual component. Create an explicit UI-boundary mapping:
+
+```ts
+import type { AgentMotionState } from "./components/agent-motion-icons";
 
 type RuntimePhase =
   | "searching"
@@ -220,7 +190,7 @@ type RuntimePhase =
   | "listening"
   | "connecting";
 
-export const MOTION_BY_PHASE: Record<RuntimePhase, AgentMotionState> = {
+const MOTION_BY_PHASE: Record<RuntimePhase, AgentMotionState> = {
   searching: "radar-scan",
   routing: "route-flow",
   focusing: "focus-lock",
@@ -236,134 +206,162 @@ export const MOTION_BY_PHASE: Record<RuntimePhase, AgentMotionState> = {
 };
 ```
 
-Render an animation only while that operation is active. Replace it with explicit success, failure, cancellation, or idle feedback after the operation ends.
+If the runtime exposes only a generic `isRunning` boolean, use one honest generic mapping rather than pretending the UI knows a more specific operation.
 
-## Custom colors
-
-```tsx
-<AgentMotionIcon
-  state="verify-shield"
-  size={64}
-  colors={{
-    foreground: "#0f172a",
-    muted: "#94a3b8",
-    accent: "#16a34a",
-  }}
-  ariaLabel="Verifying generated output"
-/>
-```
-
-Prefer changing the surrounding surface before heavily recoloring the animation. The default palette is intentionally restrained so the icon remains secondary to the status text.
-
-## Canvas engine without React
-
-The drawing engine can be used independently:
+## React API
 
 ```ts
-import { drawAgentMotionIcon } from "./engine";
-
-const canvas = document.querySelector("canvas");
-const context = canvas?.getContext("2d");
-
-if (context) {
-  drawAgentMotionIcon(
-    context,
-    "stream-merge",
-    64,
-    performance.now() / 1000,
-    {
-      foreground: "#171717",
-      muted: "#7e7a74",
-      accent: "#5665f5",
-    },
-  );
+export interface AgentMotionIconProps
+  extends Omit<CanvasHTMLAttributes<HTMLCanvasElement>,
+    "children" | "height" | "width"> {
+  state: AgentMotionState;
+  size?: number;
+  speed?: number;
+  paused?: boolean;
+  theme?: "auto" | "light" | "dark";
+  colors?: Partial<MotionPalette>;
+  respectReducedMotion?: boolean;
+  ariaLabel?: string;
 }
 ```
 
-When using the engine directly, the caller owns Canvas scaling, animation scheduling, page-visibility handling, and cleanup. The React component already implements those concerns.
+| Prop | Default | Description |
+|---|---:|---|
+| `state` | required | One of the 12 semantic motion states |
+| `size` | `64` | Logical Canvas width and height in CSS pixels |
+| `speed` | `1` | Animation speed multiplier; negative values are clamped to zero |
+| `paused` | `false` | Freezes elapsed animation time |
+| `theme` | `"auto"` | Uses light, dark, or OS-driven palette selection |
+| `colors` | built-in palette | Overrides `foreground`, `muted`, or `accent` colors |
+| `respectReducedMotion` | `true` | Renders a representative static frame when reduced motion is requested |
+| `ariaLabel` | state-specific label | Provides product-specific accessible context |
 
-## Preview locally
-
-The visual playground is a self-contained HTML file and does not require npm installation or a CDN.
-
-Open it directly:
-
-```bash
-xdg-open resources/examples/agent-motion-icons-playground.html
-```
-
-Or serve the repository locally:
-
-```bash
-python -m http.server 4173
-```
-
-Then visit:
-
-```text
-http://localhost:4173/resources/examples/agent-motion-icons-playground.html
-```
-
-## Publish the live demo with GitHub Pages
-
-The README's **Live Demo** link expects this address:
-
-```text
-https://YOUR_USERNAME.github.io/agent-motion-icons-skill/resources/examples/agent-motion-icons-playground.html
-```
-
-After enabling GitHub Pages for the repository, replace `YOUR_USERNAME` and, when necessary, the repository name in this README.
+Standard Canvas attributes such as `className`, `style`, `data-*`, and event handlers are also forwarded.
 
 ## Accessibility and performance
 
-`AgentMotionIcon`:
+The React component:
 
 - renders the Canvas with `role="img"`;
-- supports a context-specific accessible label;
-- respects `prefers-reduced-motion` by rendering a static frame;
-- pauses when the Canvas is offscreen where `IntersectionObserver` is available;
-- pauses while the browser tab is hidden;
+- provides a default label and accepts a context-specific `ariaLabel`;
+- respects `prefers-reduced-motion`;
+- pauses elapsed animation time while offscreen;
+- avoids advancing while the tab is hidden;
 - caps device pixel ratio at `2`;
-- cleans up observers, media listeners, page listeners, and animation frames on unmount.
+- cleans up animation frames, media listeners, and observers on unmount.
 
-Do not wrap it in another perpetual CSS animation or add a second animation render loop.
+Do not wrap the component in another perpetual CSS animation. It adds redundant work and can defeat reduced-motion behavior.
+
+## Playground
+
+Open this file directly in a browser:
+
+```text
+resources/examples/agent-motion-icons-playground.html
+```
+
+The playground is self-contained and includes:
+
+- all 12 animations;
+- large selected-state preview;
+- light and dark themes;
+- speed control;
+- pause and reduced-motion controls;
+- no CDN or build dependency.
+
+### Publish the HTML playground with GitHub Pages
+
+This repository includes a Pages entry file at `docs/index.html`. In GitHub:
+
+1. Open **Settings → Pages**.
+2. Choose **Deploy from a branch**.
+3. Select the `main` branch and `/docs` folder.
+4. Replace `YOUR_USERNAME` in this README with your GitHub username.
+
+The interactive demo will then be available at:
+
+```text
+https://YOUR_USERNAME.github.io/agent-motion-icons-skill/
+```
+
+The GIF at the top of the README remains visible even before Pages is enabled.
+
+## Project structure
+
+```text
+agent-motion-icons/
+├── README.md
+├── README.zh-CN.md
+├── SKILL.md
+├── assets/
+│   ├── cover.svg
+│   ├── preview.gif
+│   └── preview.png
+├── docs/
+│   ├── .nojekyll
+│   └── index.html
+└── resources/
+    ├── react/
+    │   ├── AgentMotionIcon.tsx
+    │   ├── engine.ts
+    │   └── index.ts
+    ├── examples/
+    │   ├── AgentStatusExample.tsx
+    │   ├── runtime-state-map.ts
+    │   ├── canvas-engine-example.ts
+    │   └── agent-motion-icons-playground.html
+    ├── metadata/
+    │   └── icons.json
+    └── docs/
+        └── RESOURCE_GUIDE.md
+```
 
 ## Design rules
 
-1. Select the icon from the agent's real current operation.
-2. Prefer the most specific semantic state available.
-3. Keep inline indicators compact—usually around `20–24px`.
-4. Use `48–64px` for prominent status or avatar-scale surfaces.
-5. Stop active animations on success, failure, cancellation, and idle.
-6. Use progress bars for determinate percentages and uploads.
-7. Use explicit static icons for completed and error states.
+- Treat motion as status communication, not decoration.
+- Derive the icon from the real active operation.
+- Prefer the most specific available state.
+- Stop active motion on completion, failure, cancellation, or idle.
+- Use explicit success and error feedback after work finishes.
+- Use a progress bar for determinate percentages.
+- Keep dense interfaces compact; the icon should support the status label.
+- Avoid multiple active motion indicators for one operation unless they represent separate concurrent tasks.
 
-## Originality and relationship to Thinking Orbs
+## When not to use these icons
 
-This project was inspired by the broader idea of **semantic animated agent-status indicators**. Its icon concepts, geometry, trajectories, Canvas engine, component API, examples, and source code are original to this repository.
+Use a more appropriate component for:
 
-It is not an official extension of, and is not affiliated with, the `thinking-orbs` project.
+- decorative hero animation;
+- generic page transitions;
+- determinate upload or download progress;
+- success and error confirmation;
+- charts and data visualization;
+- ordinary non-AI loading states where a spinner is clearer.
 
 ## Contributing
 
-Issues and pull requests are welcome. For a new animation, include:
+Contributions are welcome for:
 
-- a distinct semantic purpose;
-- a stable `state` identifier;
-- Canvas drawing code that works at compact sizes;
-- light and dark palette compatibility;
-- reduced-motion behavior;
-- metadata in `resources/metadata/icons.json`;
-- a playground entry and usage guidance.
+- new semantic states with a clear AI or workflow meaning;
+- rendering and lifecycle improvements;
+- accessibility fixes;
+- examples for additional frameworks;
+- tests and visual regression tooling.
 
-Avoid adding an animation that duplicates an existing state with only cosmetic differences.
+For a new state, update all of the following together:
+
+1. `resources/react/engine.ts`
+2. `resources/metadata/icons.json`
+3. `SKILL.md`
+4. the standalone playground
+5. both README state tables
+
+Avoid adding a state that differs only cosmetically from an existing one.
 
 ## License
 
-Choose and add a license before publishing the repository. MIT is a practical option for a small reusable UI resource, but the repository should not claim a license until a corresponding `LICENSE` file is committed.
+A license has not been selected yet. Add a `LICENSE` file before public release. If the goal is broad reuse with attribution and minimal restrictions, the MIT License is a common option.
 
----
+## Attribution
 
-<p align="center">
-  Built for agent interfaces where motion communicates state—not decoration.
-</p>
+The project follows the general idea of using semantic motion to communicate agent activity. The 12 animation states and Canvas implementations bundled here are original to this project and are not intended as copies of another library's specific trajectories or artwork.
