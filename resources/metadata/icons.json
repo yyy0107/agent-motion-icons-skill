@@ -1,0 +1,148 @@
+{
+  "name": "agent-motion-icons",
+  "version": "1.0.0",
+  "implementation": "canvas-2d",
+  "react": ">=18.0.0",
+  "resources": {
+    "component": "resources/react/AgentMotionIcon.tsx",
+    "engine": "resources/react/engine.ts",
+    "exports": "resources/react/index.ts",
+    "playground": "resources/examples/agent-motion-icons-playground.html"
+  },
+  "icons": [
+    {
+      "state": "radar-scan",
+      "label": "Radar Scan",
+      "use": "搜索 / 扫描",
+      "runtime_phase": "searching",
+      "keywords": [
+        "search",
+        "retrieval",
+        "rag",
+        "code-scan"
+      ]
+    },
+    {
+      "state": "route-flow",
+      "label": "Route Flow",
+      "use": "路由 / 调度",
+      "runtime_phase": "routing",
+      "keywords": [
+        "tool-routing",
+        "scheduler",
+        "workflow"
+      ]
+    },
+    {
+      "state": "focus-lock",
+      "label": "Focus Lock",
+      "use": "聚焦 / 定位",
+      "runtime_phase": "focusing",
+      "keywords": [
+        "context-focus",
+        "targeting",
+        "debug-location"
+      ]
+    },
+    {
+      "state": "stream-merge",
+      "label": "Stream Merge",
+      "use": "融合 / 汇总",
+      "runtime_phase": "synthesizing",
+      "keywords": [
+        "multi-source",
+        "rag-fusion",
+        "multi-agent"
+      ]
+    },
+    {
+      "state": "memory-stack",
+      "label": "Memory Stack",
+      "use": "记忆 / 索引",
+      "runtime_phase": "remembering",
+      "keywords": [
+        "memory-write",
+        "index-update",
+        "persistence"
+      ]
+    },
+    {
+      "state": "agent-handoff",
+      "label": "Agent Handoff",
+      "use": "交接 / 转派",
+      "runtime_phase": "delegating",
+      "keywords": [
+        "sub-agent",
+        "handoff",
+        "remote-execution"
+      ]
+    },
+    {
+      "state": "branch-plan",
+      "label": "Branch Plan",
+      "use": "规划 / 分支",
+      "runtime_phase": "planning",
+      "keywords": [
+        "planning",
+        "decision-tree",
+        "parallel-branches"
+      ]
+    },
+    {
+      "state": "compose-lines",
+      "label": "Compose Lines",
+      "use": "生成 / 编写",
+      "runtime_phase": "generating",
+      "keywords": [
+        "text-generation",
+        "drafting",
+        "streaming"
+      ]
+    },
+    {
+      "state": "shape-shift",
+      "label": "Shape Shift",
+      "use": "变换 / 格式化",
+      "runtime_phase": "formatting",
+      "keywords": [
+        "artifact",
+        "formatting",
+        "transformation"
+      ]
+    },
+    {
+      "state": "verify-shield",
+      "label": "Verify Shield",
+      "use": "验证 / 审核",
+      "runtime_phase": "verifying",
+      "keywords": [
+        "validation",
+        "guardrail",
+        "quality-check"
+      ]
+    },
+    {
+      "state": "signal-wave",
+      "label": "Signal Wave",
+      "use": "语音 / 信号",
+      "runtime_phase": "listening",
+      "keywords": [
+        "voice",
+        "audio",
+        "stream-signal"
+      ]
+    },
+    {
+      "state": "portal-link",
+      "label": "Portal Link",
+      "use": "连接 / 建链",
+      "runtime_phase": "connecting",
+      "keywords": [
+        "mcp",
+        "api",
+        "remote-service",
+        "handshake"
+      ]
+    }
+  ]
+}

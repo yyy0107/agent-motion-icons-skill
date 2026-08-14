@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agent Motion Icons · Canvas Playground</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f7f5;
+      --panel: #fbfbfa;
+      --fg: #171717;
+      --muted: #77736e;
+      --line: #dedbd6;
+      --soft: #efede9;
+      --accent: #5665f5;
+      --accent-soft: rgba(86, 101, 245, .12);
+      --button-fg: #fff;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #11110f;
+      --panel: #151512;
+      --fg: #f3f2ef;
+      --muted: #9d9992;
+      --line: #302f2b;
+      --soft: #1b1a17;
+      --accent: #93a0ff;
+      --accent-soft: rgba(147, 160, 255, .12);
+      --button-fg: #11110f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font: 14px/1.55 Inter, ui-sans-serif, system-ui, -apple-system,
+            BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, input { font: inherit; }
+
+    .shell {
+      width: min(1020px, calc(100% - 30px));
+      margin: 0 auto;
+      padding: 30px 0 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .title {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -.02em;
+    }
+
+    .subtitle {
+      margin-top: 4px;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--fg);
+      border-radius: 8px;
+      padding: 8px 11px;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--soft); }
+
+    .btn.primary {
+      color: var(--button-fg);
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+      min-height: 210px;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .preview {
+      width: 136px;
+      height: 136px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 17px 17px;
+      background-position: -1px -1px;
+    }
+
+    .kicker {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .hero h2 {
+      margin: 6px 0 5px;
+      font-size: 24px;
+      letter-spacing: -.03em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 650px;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      padding: 5px 8px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: auto minmax(170px, 300px) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .control-label { color: var(--muted); }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-left: 1px solid var(--line);
+      border-top: 1px solid var(--line);
+      margin-top: 26px;
+    }
+
+    .icon-item {
+      position: relative;
+      min-height: 128px;
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      padding: 16px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--fg);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .icon-item:hover { background: var(--soft); }
+
+    .icon-item.active {
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .icon-name {
+      font: 650 12px/1.3 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .icon-use {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font: 12px/1.35 Inter, ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .index {
+      position: absolute;
+      top: 8px;
+      right: 9px;
+      color: var(--muted);
+      font: 10px ui-monospace, monospace;
+    }
+
+    .notes {
+      padding-top: 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .notes code {
+      color: var(--fg);
+      background: var(--soft);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    canvas {
+      display: block;
+      width: var(--canvas-size);
+      height: var(--canvas-size);
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .topbar { flex-direction: column; }
+      .actions { justify-content: flex-start; }
+      .hero { grid-template-columns: 112px minmax(0, 1fr); gap: 18px; }
+      .preview { width: 106px; height: 106px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .icon-item { grid-template-columns: 54px minmax(0, 1fr); padding: 12px; }
+      .controls { grid-template-columns: auto 1fr; }
+      .controls .value { display: none; }
+    }
+
+    @media (max-width: 420px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1 class="title">Agent Motion Icons</h1>
+        <div class="subtitle">
+          12 个原创粒子 / 几何 Canvas 动画，用于搜索、路由、聚焦、合并、记忆、交接、规划、生成、变换、验证、信号与连接状态。
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="themeBtn">深色</button>
+        <button class="btn" id="motionBtn">减弱动画</button>
+        <button class="btn primary" id="pauseBtn">暂停</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="preview">
+        <canvas id="previewCanvas" data-size="104" style="--canvas-size:104px" role="img"></canvas>
+      </div>
+      <div>
+        <div class="kicker">Selected animation</div>
+        <h2 id="selectedName">radar-scan</h2>
+        <p id="selectedDescription">旋转扫描束与目标脉冲，适合搜索、检索、代码扫描和 RAG 状态。</p>
+        <div class="meta">
+          <span class="tag"><span class="live-dot"></span><span id="motionState">正在运动</span></span>
+          <span class="tag">Canvas 2D</span>
+          <span class="tag">单文件离线</span>
+          <span class="tag">原创造型</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="动画控制">
+      <span class="control-label">速度</span>
+      <input id="speedRange" type="range" min="0.35" max="2.2" step="0.05" value="1" />
+      <span class="value" id="speedValue">1.00×</span>
+    </section>
+
+    <section class="grid" id="iconGrid" aria-label="动画图标列表"></section>
+
+    <div class="notes">
+      这些图标没有复制 <code>thinking-orbs</code> 的具体轨迹或造型，只沿用了“小尺寸 Canvas、粒子运动、状态语义化”的设计方法。
+      当前 Demo 默认运动，便于预览；用于生产环境时应接入 <code>prefers-reduced-motion</code>。
+    </div>
+  </main>
+
+<script>
+(() => {
+  "use strict";
+
+  const ICONS = [
+    {
+      id: "radar-scan",
+      label: "Radar Scan",
+      use: "搜索 / 扫描",
+      description: "旋转扫描束与目标脉冲，适合搜索、检索、代码扫描和 RAG 状态。",
+      draw: drawRadar
+    },
+    {
+      id: "route-flow",
+      label: "Route Flow",
+      use: "路由 / 调度",
+      description: "数据包沿多节点路径移动，适合工具路由、任务调度和工作流执行。",
+      draw: drawRoute
+    },
+    {
+      id: "focus-lock",
+      label: "Focus Lock",
+      use: "聚焦 / 定位",
+      description: "粒子向中心收敛并被四角框锁定，适合定位问题、选择目标和上下文聚焦。",
+      draw: drawFocus
+    },
+    {
+      id: "stream-merge",
+      label: "Stream Merge",
+      use: "融合 / 汇总",
+      description: "三股信息流汇入单一输出，适合多来源合并、RAG 融合和多 Agent 汇总。",
+      draw: drawMerge
+    },
+    {
+      id: "memory-stack",
+      label: "Memory Stack",
+      use: "记忆 / 索引",
+      description: "层叠存储块依次点亮，适合记忆写入、索引更新和上下文持久化。",
+      draw: drawMemory
+    },
+    {
+      id: "agent-handoff",
+      label: "Agent Handoff",
+      use: "交接 / 转派",
+      description: "粒子在两个 Agent 集群之间传递，适合任务转派、子 Agent 交接和远程执行。",
+      draw: drawHandoff
+    },
+    {
+      id: "branch-plan",
+      label: "Branch Plan",
+      use: "规划 / 分支",
+      description: "执行路径在多个分支间选择并推进，适合规划、决策树和并行任务分叉。",
+      draw: drawBranch
+    },
+    {
+      id: "compose-lines",
+      label: "Compose Lines",
+      use: "生成 / 编写",
+      description: "多行内容逐步生成并伴随光标，适合文本生成、摘要编写和回复流式输出。",
+      draw: drawCompose
+    },
+    {
+      id: "shape-shift",
+      label: "Shape Shift",
+      use: "变换 / 格式化",
+      description: "几何轮廓在圆、菱形、方形和三角形之间平滑变换，适合格式化与产物构建。",
+      draw: drawTransform
+    },
+    {
+      id: "verify-shield",
+      label: "Verify Shield",
+      use: "验证 / 审核",
+      description: "校验路径沿盾形轮廓运行并完成勾选，适合验证、Guardrail 和质量检查。",
+      draw: drawVerify
+    },
+    {
+      id: "signal-wave",
+      label: "Signal Wave",
+      use: "语音 / 信号",
+      description: "具有包络的动态波形，适合语音输入、音频处理、连接质量和流式信号。",
+      draw: drawSignal
+    },
+    {
+      id: "portal-link",
+      label: "Portal Link",
+      use: "连接 / 建链",
+      description: "多层旋转通道围绕中心建立连接，适合 MCP、API、远程服务和会话握手。",
+      draw: drawPortal
+    }
+  ];
+
+  const state = {
+    selected: 0,
+    paused: false,
+    reduced: false,
+    speed: 1,
+    theme: "light",
+    start: performance.now(),
+    last: performance.now()
+  };
+
+  const grid = document.getElementById("iconGrid");
+  const preview = document.getElementById("previewCanvas");
+  const selectedName = document.getElementById("selectedName");
+  const selectedDescription = document.getElementById("selectedDescription");
+  const speedRange = document.getElementById("speedRange");
+  const speedValue = document.getElementById("speedValue");
+  const pauseBtn = document.getElementById("pauseBtn");
+  const themeBtn = document.getElementById("themeBtn");
+  const motionBtn = document.getElementById("motionBtn");
+  const motionState = document.getElementById("motionState");
+
+  function palette() {
+    return state.theme === "dark"
+      ? { ink: [244, 243, 239], muted: [145, 143, 137], accent: [147, 160, 255] }
+      : { ink: [23, 23, 23], muted: [126, 122, 116], accent: [86, 101, 245] };
+  }
+
+  function rgba(kind, alpha = 1) {
+    const p = palette()[kind];
+    return `rgba(${p[0]},${p[1]},${p[2]},${clamp(alpha, 0, 1)})`;
+  }
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function mixPoint(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]; }
+  function smooth(t) { return t * t * (3 - 2 * t); }
+  function pingpong(t) { const x = t % 2; return x < 1 ? x : 2 - x; }
+
+  function initCanvas(canvas) {
+    const logical = Number(canvas.dataset.size || 64);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(logical * dpr);
+    canvas.height = Math.round(logical * dpr);
+    canvas.style.setProperty("--canvas-size", `${logical}px`);
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    canvas._ctx = ctx;
+    canvas._logical = logical;
+  }
+
+  function clear(ctx, size) {
+    ctx.clearRect(0, 0, size, size);
+  }
+
+  function line(ctx, x1, y1, x2, y2, kind = "ink", alpha = 1, width = 1) {
+    ctx.beginPath();
+    ctx.strokeStyle = rgba(kind, alpha);
+    ctx.lineWidth = width;
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  }
+
+  function dot(ctx, x, y, r = 1.2, kind = "ink", alpha = 1) {
+    ctx.beginPath();
+    ctx.fillStyle = rgba(kind, alpha);
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function ring(ctx, x, y, r, kind = "ink", alpha = 1, width = 1) {
+    ctx.beginPath();
+    ctx.strokeStyle = rgba(kind, alpha);
+    ctx.lineWidth = width;
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  function roundedRect(ctx, x, y, w, h, r, kind = "ink", alpha = 1, width = 1) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.strokeStyle = rgba(kind, alpha);
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+
+  function cubicPoint(p0, p1, p2, p3, t) {
+    const u = 1 - t;
+    const tt = t * t, uu = u * u;
+    const uuu = uu * u, ttt = tt * t;
+    return [
+      uuu * p0[0] + 3 * uu * t * p1[0] + 3 * u * tt * p2[0] + ttt * p3[0],
+      uuu * p0[1] + 3 * uu * t * p1[1] + 3 * u * tt * p2[1] + ttt * p3[1]
+    ];
+  }
+
+  function polylinePoint(points, t) {
+    const lengths = [];
+    let total = 0;
+    for (let i = 0; i < points.length - 1; i++) {
+      const d = Math.hypot(points[i + 1][0] - points[i][0], points[i + 1][1] - points[i][1]);
+      lengths.push(d);
+      total += d;
+    }
+    let target = clamp(t, 0, 1) * total;
+    for (let i = 0; i < lengths.length; i++) {
+      if (target <= lengths[i]) return mixPoint(points[i], points[i + 1], target / lengths[i]);
+      target -= lengths[i];
+    }
+    return points[points.length - 1];
+  }
+
+  function drawPolyline(ctx, points, kind, alpha, width) {
+    ctx.beginPath();
+    ctx.strokeStyle = rgba(kind, alpha);
+    ctx.lineWidth = width;
+    ctx.moveTo(points[0][0], points[0][1]);
+    for (let i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
+    ctx.stroke();
+  }
+
+  function shapePoint(type, u) {
+    const a = u * Math.PI * 2;
+    if (type === 0) return [Math.cos(a), Math.sin(a)];
+
+    if (type === 1) {
+      const v = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+      const s = u * 4;
+      const k = Math.floor(s) % 4;
+      const f = s - Math.floor(s);
+      return mixPoint(v[k], v[(k + 1) % 4], f);
+    }
+
+    if (type === 2) {
+      const v = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+      const s = u * 4;
+      const k = Math.floor(s) % 4;
+      const f = s - Math.floor(s);
+      return mixPoint(v[k], v[(k + 1) % 4], f);
+    }
+
+    const v = [[0, -1], [.9, .65], [-.9, .65]];
+    const s = u * 3;
+    const k = Math.floor(s) % 3;
+    const f = s - Math.floor(s);
+    return mixPoint(v[k], v[(k + 1) % 3], f);
+  }
+
+  function drawRadar(ctx, size, t) {
+    const c = size / 2, R = size * .32;
+    ring(ctx, c, c, R, "muted", .33, .75);
+    ring(ctx, c, c, R * .55, "muted", .22, .65);
+    line(ctx, c - R, c, c + R, c, "muted", .15, .6);
+    line(ctx, c, c - R, c, c + R, "muted", .15, .6);
+
+    const angle = t * 1.45;
+    for (let i = 0; i < 11; i++) {
+      const a = angle - i * .055;
+      line(ctx, c, c, c + Math.cos(a) * R, c + Math.sin(a) * R, i < 2 ? "accent" : "ink", .55 * (1 - i / 11), .8);
+    }
+
+    const blips = [[-.42, -.20, .1], [.46, .25, 1.1], [.12, -.52, 2.0]];
+    blips.forEach(([x, y, p]) => {
+      const pulse = (Math.sin(t * 2.2 + p) + 1) / 2;
+      ring(ctx, c + x * R, c + y * R, 2.2 + pulse * 2.6, "accent", .28 * (1 - pulse), .7);
+      dot(ctx, c + x * R, c + y * R, 1.25 + pulse * .35, "accent", .75);
+    });
+  }
+
+  function drawRoute(ctx, size, t) {
+    const k = size / 64;
+    const pts = [[7, 45], [19, 31], [31, 39], [43, 18], [57, 25]].map(([x, y]) => [x * k, y * k]);
+    drawPolyline(ctx, pts, "muted", .34, .8 * k);
+
+    pts.forEach((p, i) => {
+      const pulse = .5 + .5 * Math.sin(t * 2 + i);
+      ring(ctx, p[0], p[1], (2.4 + pulse * 1.2) * k, i === 0 || i === pts.length - 1 ? "accent" : "ink", .35, .7 * k);
+      dot(ctx, p[0], p[1], 1.15 * k, i === 0 || i === pts.length - 1 ? "accent" : "ink", .8);
+    });
+
+    const u = (t * .20) % 1;
+    for (let i = 5; i >= 0; i--) {
+      const p = polylinePoint(pts, (u - i * .018 + 1) % 1);
+      dot(ctx, p[0], p[1], (1.9 - i * .18) * k, "accent", .75 * (1 - i / 7));
+    }
+  }
+
+  function drawFocus(ctx, size, t) {
+    const c = size / 2, k = size / 64;
+    const r = (18 + Math.sin(t * 1.7) * 2.5) * k;
+    const L = 7 * k;
+    const a = .72;
+
+    line(ctx, c - r, c - r, c - r + L, c - r, "ink", a, 1.2 * k);
+    line(ctx, c - r, c - r, c - r, c - r + L, "ink", a, 1.2 * k);
+    line(ctx, c + r, c - r, c + r - L, c - r, "ink", a, 1.2 * k);
+    line(ctx, c + r, c - r, c + r, c - r + L, "ink", a, 1.2 * k);
+    line(ctx, c - r, c + r, c - r + L, c + r, "ink", a, 1.2 * k);
+    line(ctx, c - r, c + r, c - r, c + r - L, "ink", a, 1.2 * k);
+    line(ctx, c + r, c + r, c + r - L, c + r, "ink", a, 1.2 * k);
+    line(ctx, c + r, c + r, c + r, c + r - L, "ink", a, 1.2 * k);
+
+    for (let i = 0; i < 18; i++) {
+      const phase = (t * .42 + i / 18) % 1;
+      const angle = i * 2.399 + t * .15;
+      const radius = lerp(28, 2.5, smooth(phase)) * k;
+      dot(ctx, c + Math.cos(angle) * radius, c + Math.sin(angle) * radius, (1.2 - phase * .2) * k, phase > .72 ? "accent" : "ink", .22 + phase * .68);
+    }
+
+    const pulse = .5 + .5 * Math.sin(t * 3);
+    ring(ctx, c, c, (3.5 + pulse * 2.2) * k, "accent", .28 * (1 - pulse), .8 * k);
+    dot(ctx, c, c, 1.45 * k, "accent", .9);
+  }
+
+  function drawMerge(ctx, size, t) {
+    const k = size / 64;
+    const starts = [[6, 16], [6, 32], [6, 48]].map(([x, y]) => [x * k, y * k]);
+    const merge = [39 * k, 32 * k];
+    const out = [58 * k, 32 * k];
+
+    starts.forEach((s, idx) => {
+      ctx.beginPath();
+      ctx.strokeStyle = rgba("muted", .34);
+      ctx.lineWidth = .8 * k;
+      ctx.moveTo(s[0], s[1]);
+      ctx.bezierCurveTo(20 * k, s[1], 25 * k, merge[1], merge[0], merge[1]);
+      ctx.stroke();
+
+      const u = (t * .28 + idx * .27) % 1;
+      for (let j = 4; j >= 0; j--) {
+        const q = clamp(u - j * .035, 0, 1);
+        const p = cubicPoint(s, [20 * k, s[1]], [25 * k, merge[1]], merge, q);
+        dot(ctx, p[0], p[1], (1.65 - j * .18) * k, idx === 1 ? "accent" : "ink", .7 * (1 - j / 6));
+      }
+    });
+
+    line(ctx, merge[0], merge[1], out[0], out[1], "muted", .4, .9 * k);
+    ring(ctx, merge[0], merge[1], 3.3 * k, "accent", .38, .8 * k);
+    dot(ctx, merge[0], merge[1], 1.3 * k, "accent", .85);
+
+    const u2 = (t * .42) % 1;
+    for (let j = 4; j >= 0; j--) {
+      const x = lerp(merge[0], out[0], clamp(u2 - j * .05, 0, 1));
+      dot(ctx, x, out[1], (1.8 - j * .19) * k, "accent", .75 * (1 - j / 6));
+    }
+  }
+
+  function drawMemory(ctx, size, t) {
+    const k = size / 64;
+    for (let i = 0; i < 4; i++) {
+      const y = (12 + i * 12) * k;
+      const shift = Math.sin(t * 1.4 + i * .75) * 1.5 * k;
+      const x = (11 + i * 1.8) * k + shift;
+      const w = (42 - i * 3.6) * k;
+      roundedRect(ctx, x, y, w, 7 * k, 2.3 * k, i === 0 ? "accent" : "ink", i === 0 ? .55 : .32, .85 * k);
+
+      const u = (t * .30 + i * .19) % 1;
+      const sx = x + 4 * k + u * (w - 8 * k);
+      line(ctx, sx - 5 * k, y + 3.5 * k, sx + 5 * k, y + 3.5 * k, "accent", .65, 1.15 * k);
+    }
+
+    const pulseLayer = Math.floor(t * 1.2) % 4;
+    const py = (15.5 + pulseLayer * 12) * k;
+    dot(ctx, 51 * k, py, 1.6 * k, "accent", .9);
+  }
+
+  function drawHandoff(ctx, size, t) {
+    const k = size / 64;
+    const centers = [[18 * k, 32 * k], [46 * k, 32 * k]];
+    centers.forEach((c, cluster) => {
+      for (let i = 0; i < 11; i++) {
+        const a = i / 11 * Math.PI * 2 + t * (cluster ? -.55 : .55);
+        const wobble = 7.2 + Math.sin(t * 1.8 + i) * 1.4;
+        dot(ctx, c[0] + Math.cos(a) * wobble * k, c[1] + Math.sin(a) * wobble * k, 1.05 * k, cluster ? "accent" : "ink", .35 + .45 * (i / 11));
+      }
+      ring(ctx, c[0], c[1], 3.2 * k, cluster ? "accent" : "ink", .28, .7 * k);
+    });
+
+    line(ctx, centers[0][0] + 9 * k, 32 * k, centers[1][0] - 9 * k, 32 * k, "muted", .23, .7 * k);
+
+    const u = pingpong(t * .36);
+    for (let j = 5; j >= 0; j--) {
+      const q = clamp(u - j * .045 * (u < .5 ? 1 : -1), 0, 1);
+      const x = lerp(centers[0][0] + 8 * k, centers[1][0] - 8 * k, q);
+      const y = 32 * k - Math.sin(q * Math.PI) * 6 * k;
+      dot(ctx, x, y, (1.75 - j * .16) * k, "accent", .76 * (1 - j / 7));
+    }
+  }
+
+  function drawBranch(ctx, size, t) {
+    const k = size / 64;
+    const root = [7 * k, 32 * k];
+    const trunk = [23 * k, 32 * k];
+    const mids = [[40, 15], [40, 32], [40, 49]].map(([x, y]) => [x * k, y * k]);
+    const ends = [[57, 11], [57, 32], [57, 53]].map(([x, y]) => [x * k, y * k]);
+
+    line(ctx, root[0], root[1], trunk[0], trunk[1], "muted", .35, .8 * k);
+    mids.forEach((m, i) => {
+      line(ctx, trunk[0], trunk[1], m[0], m[1], "muted", .28, .75 * k);
+      line(ctx, m[0], m[1], ends[i][0], ends[i][1], "muted", .28, .75 * k);
+    });
+
+    const branch = Math.floor(t * .55) % 3;
+    const path = [root, trunk, mids[branch], ends[branch]];
+    drawPolyline(ctx, path, "accent", .55, 1.15 * k);
+    const u = (t * .42) % 1;
+    const p = polylinePoint(path, u);
+
+    [root, trunk, ...mids, ...ends].forEach((n, idx) => {
+      const active = n === trunk || n === root || n === mids[branch] || n === ends[branch];
+      dot(ctx, n[0], n[1], (active ? 1.55 : 1.15) * k, active ? "accent" : "ink", active ? .85 : .38);
+    });
+    ring(ctx, p[0], p[1], 2.6 * k, "accent", .4, .7 * k);
+  }
+
+  function drawCompose(ctx, size, t) {
+    const k = size / 64;
+    const lines = [
+      [10, 17, 42],
+      [10, 26, 31],
+      [10, 35, 44],
+      [10, 44, 35],
+      [10, 53, 26]
+    ];
+
+    const cycle = (t * .68) % lines.length;
+    const active = Math.floor(cycle);
+    const progress = cycle - active;
+
+    lines.forEach(([x, y, len], i) => {
+      line(ctx, x * k, y * k, (x + len) * k, y * k, "muted", .18, 1.25 * k);
+
+      let filled = 0;
+      if (i < active) filled = 1;
+      else if (i === active) filled = smooth(progress);
+
+      if (filled > 0) {
+        line(ctx, x * k, y * k, (x + len * filled) * k, y * k, i === active ? "accent" : "ink", i === active ? .78 : .5, 1.5 * k);
+      }
+    });
+
+    const [x, y, len] = lines[active];
+    const cursorX = (x + len * smooth(progress)) * k;
+    line(ctx, cursorX, (y - 3) * k, cursorX, (y + 3) * k, "accent", .45 + .45 * (Math.sin(t * 7) > 0 ? 1 : 0), .9 * k);
+
+    for (let i = 0; i < 7; i++) {
+      const u = (t * .25 + i / 7) % 1;
+      dot(ctx, lerp(53, 60, u) * k, lerp(12, 52, u) * k, 1 * k, "ink", .1 + .35 * (1 - u));
+    }
+  }
+
+  function drawTransform(ctx, size, t) {
+    const c = size / 2, R = size * .29;
+    const phase = (t * .34) % 4;
+    const aType = Math.floor(phase);
+    const bType = (aType + 1) % 4;
+    const blend = smooth(phase - aType);
+    const rotation = t * .18;
+
+    const pts = [];
+    for (let i = 0; i < 36; i++) {
+      const u = i / 36;
+      const a = shapePoint(aType, u);
+      const b = shapePoint(bType, u);
+      const x = lerp(a[0], b[0], blend);
+      const y = lerp(a[1], b[1], blend);
+      const xr = x * Math.cos(rotation) - y * Math.sin(rotation);
+      const yr = x * Math.sin(rotation) + y * Math.cos(rotation);
+      pts.push([c + xr * R, c + yr * R]);
+    }
+
+    drawPolyline(ctx, [...pts, pts[0]], "muted", .28, .65);
+    pts.forEach((p, i) => {
+      const pulse = .65 + .35 * Math.sin(t * 2 + i * .35);
+      dot(ctx, p[0], p[1], 1 + pulse * .35, i % 9 === 0 ? "accent" : "ink", .35 + pulse * .35);
+    });
+
+    const q = pts[Math.floor(((t * 7) % pts.length))];
+    ring(ctx, q[0], q[1], 2.5, "accent", .4, .7);
+  }
+
+  function drawVerify(ctx, size, t) {
+    const k = size / 64;
+    const shield = [[32, 7], [51, 15], [48, 38], [32, 56], [16, 38], [13, 15], [32, 7]].map(([x, y]) => [x * k, y * k]);
+    drawPolyline(ctx, shield, "muted", .32, .85 * k);
+
+    const u = (t * .20) % 1;
+    for (let j = 5; j >= 0; j--) {
+      const p = polylinePoint(shield, (u - j * .018 + 1) % 1);
+      dot(ctx, p[0], p[1], (1.65 - j * .15) * k, "accent", .76 * (1 - j / 7));
+    }
+
+    const check = [[22, 32], [29, 40], [43, 23]].map(([x, y]) => [x * k, y * k]);
+    const cycle = (t * .55) % 1;
+    const p1 = clamp(cycle * 2.2, 0, 1);
+    const p2 = clamp((cycle - .45) * 1.8, 0, 1);
+
+    line(ctx, check[0][0], check[0][1], lerp(check[0][0], check[1][0], p1), lerp(check[0][1], check[1][1], p1), "ink", .65, 1.55 * k);
+    if (p2 > 0) {
+      line(ctx, check[1][0], check[1][1], lerp(check[1][0], check[2][0], p2), lerp(check[1][1], check[2][1], p2), "accent", .85, 1.65 * k);
+    }
+
+    if (p2 > .85) ring(ctx, 32 * k, 32 * k, (6 + (p2 - .85) * 30) * k, "accent", .18 * (1 - p2), .7 * k);
+  }
+
+  function drawSignal(ctx, size, t) {
+    const k = size / 64;
+    const points = [];
+    const count = 25;
+    for (let i = 0; i < count; i++) {
+      const u = i / (count - 1);
+      const x = lerp(6, 58, u) * k;
+      const env = Math.sin(u * Math.PI);
+      const y = (32 + Math.sin(t * 4.2 - u * 10) * 9 * env + Math.sin(t * 2 + u * 24) * 2.2 * env) * k;
+      points.push([x, y]);
+    }
+
+    drawPolyline(ctx, points, "muted", .30, .75 * k);
+    points.forEach((p, i) => {
+      const active = (i + Math.floor(t * 9)) % 7 === 0;
+      dot(ctx, p[0], p[1], (active ? 1.65 : 1.05) * k, active ? "accent" : "ink", active ? .85 : .42);
+    });
+
+    const pulse = (t * .9) % 1;
+    ring(ctx, 8 * k, 32 * k, (2 + pulse * 8) * k, "accent", .22 * (1 - pulse), .7 * k);
+  }
+
+  function drawPortal(ctx, size, t) {
+    const c = size / 2, k = size / 64;
+    const rings = [
+      { rx: 21, ry: 8, rot: t * .85, alpha: .42 },
+      { rx: 18, ry: 12, rot: -t * .62 + 1.2, alpha: .34 },
+      { rx: 14, ry: 17, rot: t * .45 + 2.2, alpha: .28 }
+    ];
+
+    rings.forEach((r, idx) => {
+      ctx.save();
+      ctx.translate(c, c);
+      ctx.rotate(r.rot);
+      ctx.beginPath();
+      ctx.strokeStyle = rgba(idx === 0 ? "accent" : "ink", r.alpha);
+      ctx.lineWidth = .8 * k;
+      ctx.ellipse(0, 0, r.rx * k, r.ry * k, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      for (let i = 0; i < 9; i++) {
+        const a = i / 9 * Math.PI * 2 + t * (idx % 2 ? -.9 : .9);
+        dot(ctx, Math.cos(a) * r.rx * k, Math.sin(a) * r.ry * k, 1.0 * k, idx === 0 ? "accent" : "ink", .28 + .5 * (i / 9));
+      }
+      ctx.restore();
+    });
+
+    const pulse = .5 + .5 * Math.sin(t * 2.4);
+    ring(ctx, c, c, (4 + pulse * 2) * k, "accent", .38, .8 * k);
+    dot(ctx, c, c, 1.5 * k, "accent", .9);
+  }
+
+  function drawCanvas(canvas, icon, t) {
+    const ctx = canvas._ctx;
+    const size = canvas._logical;
+    clear(ctx, size);
+    icon.draw(ctx, size, t);
+  }
+
+  function selectIcon(index) {
+    state.selected = index;
+    const icon = ICONS[index];
+    selectedName.textContent = icon.id;
+    selectedDescription.textContent = icon.description;
+    preview.setAttribute("aria-label", `${icon.label}：${icon.use}`);
+    document.querySelectorAll(".icon-item").forEach((el, i) => {
+      el.classList.toggle("active", i === index);
+    });
+  }
+
+  ICONS.forEach((icon, index) => {
+    const item = document.createElement("button");
+    item.className = "icon-item";
+    item.type = "button";
+    item.dataset.index = String(index);
+    item.setAttribute("aria-label", `${icon.label}，${icon.use}`);
+    item.innerHTML = `
+      <span class="index">${String(index + 1).padStart(2, "0")}</span>
+      <canvas data-size="58" style="--canvas-size:58px" role="img" aria-label="${icon.label}"></canvas>
+      <span>
+        <span class="icon-name">${icon.id}</span>
+        <span class="icon-use">${icon.use}</span>
+      </span>
+    `;
+    item.addEventListener("click", () => selectIcon(index));
+    grid.appendChild(item);
+  });
+
+  initCanvas(preview);
+  document.querySelectorAll(".icon-item canvas").forEach(initCanvas);
+  selectIcon(0);
+
+  speedRange.addEventListener("input", () => {
+    state.speed = Number(speedRange.value);
+    speedValue.textContent = `${state.speed.toFixed(2)}×`;
+  });
+
+  pauseBtn.addEventListener("click", () => {
+    state.paused = !state.paused;
+    pauseBtn.textContent = state.paused ? "继续" : "暂停";
+    motionState.textContent = state.paused ? "已暂停" : state.reduced ? "减弱动画" : "正在运动";
+  });
+
+  motionBtn.addEventListener("click", () => {
+    state.reduced = !state.reduced;
+    motionBtn.textContent = state.reduced ? "恢复动画" : "减弱动画";
+    motionState.textContent = state.paused ? "已暂停" : state.reduced ? "减弱动画" : "正在运动";
+  });
+
+  themeBtn.addEventListener("click", () => {
+    state.theme = state.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = state.theme;
+    themeBtn.textContent = state.theme === "light" ? "深色" : "浅色";
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    state.last = performance.now();
+  });
+
+  let elapsed = 0;
+  function frame(now) {
+    const delta = Math.min(40, now - state.last);
+    state.last = now;
+
+    if (!state.paused && !document.hidden) {
+      elapsed += delta * state.speed * (state.reduced ? .12 : 1);
+    }
+
+    const t = elapsed / 1000;
+    drawCanvas(preview, ICONS[state.selected], t);
+
+    document.querySelectorAll(".icon-item canvas").forEach((canvas, i) => {
+      drawCanvas(canvas, ICONS[i], t + i * .17);
+    });
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

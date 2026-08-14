@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Motion Icons</title>
+  <desc id="desc">A dark banner showing twelve abstract semantic animation symbols for AI agent interfaces.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#11110f"/>
+      <stop offset="1" stop-color="#1b1b24"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#93a0ff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#93a0ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="420" rx="28" fill="url(#bg)"/>
+  <circle cx="1000" cy="70" r="230" fill="url(#glow)" filter="url(#soft)"/>
+  <circle cx="95" cy="390" r="180" fill="url(#glow)" filter="url(#soft)" opacity=".7"/>
+
+  <g fill="none" stroke="#f4f3ef" stroke-linecap="round" stroke-linejoin="round">
+    <!-- radar -->
+    <g transform="translate(84 74)" opacity=".88">
+      <circle cx="40" cy="40" r="28" stroke-opacity=".48"/>
+      <circle cx="40" cy="40" r="15" stroke-opacity=".24"/>
+      <path d="M40 40 62 24" stroke="#93a0ff" stroke-width="3"/>
+      <circle cx="55" cy="31" r="3" fill="#93a0ff" stroke="none"/>
+    </g>
+
+    <!-- route -->
+    <g transform="translate(178 74)" opacity=".8">
+      <path d="M5 58 24 35 42 48 68 15" stroke-opacity=".5"/>
+      <circle cx="5" cy="58" r="3" fill="#f4f3ef"/>
+      <circle cx="24" cy="35" r="3" fill="#f4f3ef"/>
+      <circle cx="42" cy="48" r="3" fill="#f4f3ef"/>
+      <circle cx="68" cy="15" r="5" fill="#93a0ff" stroke="none"/>
+    </g>
+
+    <!-- focus -->
+    <g transform="translate(278 74)" opacity=".82">
+      <path d="M8 25V8h17M55 8h17v17M72 55v17H55M25 72H8V55" stroke-width="2"/>
+      <circle cx="40" cy="40" r="6" fill="#93a0ff" stroke="none"/>
+      <circle cx="40" cy="40" r="14" stroke="#93a0ff" stroke-opacity=".35"/>
+    </g>
+
+    <!-- merge -->
+    <g transform="translate(378 74)" opacity=".8">
+      <path d="M5 12c24 0 22 28 48 28M5 40h48M5 68c24 0 22-28 48-28M53 40h22" stroke-opacity=".55"/>
+      <circle cx="53" cy="40" r="5" fill="#93a0ff" stroke="none"/>
+    </g>
+
+    <!-- memory -->
+    <g transform="translate(484 74)" opacity=".82">
+      <rect x="8" y="8" width="62" height="12" rx="4" stroke="#93a0ff"/>
+      <rect x="11" y="28" width="56" height="12" rx="4" stroke-opacity=".58"/>
+      <rect x="14" y="48" width="50" height="12" rx="4" stroke-opacity=".38"/>
+      <rect x="17" y="68" width="44" height="8" rx="4" stroke-opacity=".22"/>
+    </g>
+
+    <!-- handoff -->
+    <g transform="translate(588 74)" opacity=".84">
+      <circle cx="18" cy="40" r="13" stroke-opacity=".55"/>
+      <circle cx="62" cy="40" r="13" stroke="#93a0ff" stroke-opacity=".75"/>
+      <path d="M31 40h18" stroke-opacity=".35"/>
+      <circle cx="43" cy="32" r="4" fill="#93a0ff" stroke="none"/>
+    </g>
+
+    <!-- branch -->
+    <g transform="translate(692 74)" opacity=".8">
+      <path d="M5 40h22m0 0 22-25m-22 25h22m-22 0 22 25m0-50h21m-21 25h21m-21 25h21" stroke-opacity=".52"/>
+      <circle cx="27" cy="40" r="4" fill="#93a0ff" stroke="none"/>
+    </g>
+
+    <!-- compose -->
+    <g transform="translate(796 74)" opacity=".82">
+      <path d="M8 14h58M8 30h42M8 46h55M8 62h36" stroke-opacity=".52" stroke-width="3"/>
+      <path d="M66 9v12" stroke="#93a0ff" stroke-width="3"/>
+    </g>
+
+    <!-- transform -->
+    <g transform="translate(898 74)" opacity=".82">
+      <circle cx="40" cy="40" r="27" stroke-opacity=".35"/>
+      <rect x="20" y="20" width="40" height="40" transform="rotate(45 40 40)" stroke="#93a0ff" stroke-opacity=".7"/>
+      <circle cx="40" cy="13" r="3" fill="#93a0ff" stroke="none"/>
+    </g>
+
+    <!-- verify -->
+    <g transform="translate(998 74)" opacity=".84">
+      <path d="M40 7 66 18 61 51 40 72 19 51 14 18Z" stroke-opacity=".5"/>
+      <path d="m27 40 9 9 18-22" stroke="#93a0ff" stroke-width="4"/>
+    </g>
+  </g>
+
+  <text x="80" y="246" fill="#f4f3ef" font-family="Inter,ui-sans-serif,system-ui,sans-serif" font-size="54" font-weight="700" letter-spacing="-2">Agent Motion Icons</text>
+  <text x="82" y="292" fill="#a9a6a0" font-family="Inter,ui-sans-serif,system-ui,sans-serif" font-size="22">12 semantic Canvas animations for AI and agent interfaces</text>
+
+  <g transform="translate(82 331)" font-family="Inter,ui-sans-serif,system-ui,sans-serif" font-size="15">
+    <rect width="124" height="34" rx="17" fill="#93a0ff" fill-opacity=".14" stroke="#93a0ff" stroke-opacity=".38"/>
+    <circle cx="18" cy="17" r="4" fill="#93a0ff"/>
+    <text x="31" y="22" fill="#d7dbff">Skill + resources</text>
+
+    <g transform="translate(138)">
+      <rect width="104" height="34" rx="17" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".15"/>
+      <text x="18" y="22" fill="#bbb8b2">React 18+</text>
+    </g>
+
+    <g transform="translate(256)">
+      <rect width="110" height="34" rx="17" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".15"/>
+      <text x="18" y="22" fill="#bbb8b2">Canvas 2D</text>
+    </g>
+
+    <g transform="translate(380)">
+      <rect width="154" height="34" rx="17" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".15"/>
+      <text x="18" y="22" fill="#bbb8b2">Zero animation deps</text>
+    </g>
+  </g>
+</svg>
