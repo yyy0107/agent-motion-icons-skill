@@ -12,13 +12,13 @@
 ## 动画预览
 
 <p align="center">
-  <a href="https://YOUR_USERNAME.github.io/agent-motion-icons-skill/">
+  <a href="https://yyy0107.github.io/agent-motion-icons-skill/">
     <img src="assets/preview.gif" alt="Agent Motion Icons 动画预览" width="100%" />
   </a>
 </p>
 
 <p align="center">
-  <strong><a href="https://YOUR_USERNAME.github.io/agent-motion-icons-skill/">▶ 打开可交互 HTML Playground</a></strong>
+  <strong><a href="https://yyy0107.github.io/agent-motion-icons-skill/">▶ 打开可交互 HTML Playground</a></strong>
   &nbsp;·&nbsp;
   <a href="resources/examples/agent-motion-icons-playground.html">查看单文件 HTML</a>
 </p>
@@ -275,12 +275,12 @@ resources/examples/agent-motion-icons-playground.html
 1. 打开 **Settings → Pages**。
 2. 在 Source 中选择 **Deploy from a branch**。
 3. 选择 `main` 分支与 `/docs` 目录。
-4. 将 README 中的 `YOUR_USERNAME` 替换成你的 GitHub 用户名。
+4. 将 README 中的 `yyy0107` 替换成你的 GitHub 用户名。
 
 完整交互式 Demo 地址将是：
 
 ```text
-https://YOUR_USERNAME.github.io/agent-motion-icons-skill/
+https://yyy0107.github.io/agent-motion-icons-skill/
 ```
 
 即使还没有启用 Pages，README 顶部的 GIF 动画仍然可以直接播放。
