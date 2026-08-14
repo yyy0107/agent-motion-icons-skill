@@ -12,13 +12,13 @@
 ## Animated preview
 
 <p align="center">
-  <a href="https://YOUR_USERNAME.github.io/agent-motion-icons-skill/">
+  <a href="https://yyy0107.github.io/agent-motion-icons-skill/">
     <img src="assets/preview.gif" alt="Agent Motion Icons animated preview" width="100%" />
   </a>
 </p>
 
 <p align="center">
-  <strong><a href="https://YOUR_USERNAME.github.io/agent-motion-icons-skill/">▶ Open the interactive HTML playground</a></strong>
+  <strong><a href="https://yyy0107.github.io/agent-motion-icons-skill/">▶ Open the interactive HTML playground</a></strong>
   &nbsp;·&nbsp;
   <a href="resources/examples/agent-motion-icons-playground.html">View standalone HTML</a>
 </p>
@@ -276,12 +276,12 @@ This repository includes a Pages entry file at `docs/index.html`. In GitHub:
 1. Open **Settings → Pages**.
 2. Choose **Deploy from a branch**.
 3. Select the `main` branch and `/docs` folder.
-4. Replace `YOUR_USERNAME` in this README with your GitHub username.
+4. Replace `yyy0107` in this README with your GitHub username.
 
 The interactive demo will then be available at:
 
 ```text
-https://YOUR_USERNAME.github.io/agent-motion-icons-skill/
+https://yyy0107.github.io/agent-motion-icons-skill/
 ```
 
 The GIF at the top of the README remains visible even before Pages is enabled.
